@@ -1,0 +1,985 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nutrients™ | Apply it Directly to Your Lungs</title>
+  <meta name="description" content="Nutrients™ is a premium daily paste designed to support your whole-life system. Join as a partner and build your future." />
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --ink: #0b1220;
+      --muted: #55637a;
+      --line: #e6edf5;
+      --card: #f7fbff;
+      --accent: #0aa6a6;
+      --accent2: #1257ff;
+      --warn: #ffb100;
+      --soft: 14px;
+      --shadow: 0 18px 40px rgba(11,18,32,.10);
+      --shadow2: 0 8px 18px rgba(11,18,32,.08);
+      --max: 1180px;
+      --radius: 18px;
+      --radius2: 26px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    /* Subtle corporate texture */
+    .bgwash{
+      position:fixed; inset:-20%;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(10,166,166,.10), transparent 55%),
+        radial-gradient(900px 600px at 80% 20%, rgba(18,87,255,.08), transparent 60%),
+        radial-gradient(900px 600px at 50% 90%, rgba(255,177,0,.06), transparent 62%),
+        linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,0));
+      filter:saturate(1.1);
+      pointer-events:none;
+      z-index:-2;
+    }
+    .grain{
+      position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+      mix-blend-mode:multiply;
+      opacity:.13;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Top bar */
+header{
+  position: static;
+  background:rgba(255,255,255,.78);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--line);
+}
+
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:820;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background:conic-gradient(from 210deg, var(--accent), var(--accent2), var(--warn), var(--accent));
+      box-shadow:0 10px 24px rgba(10,166,166,.18);
+      position:relative;
+    }
+    .logo::after{
+      content:"N";
+      position:absolute; inset:0;
+      display:grid; place-items:center;
+      color:white; font-weight:900; font-size:16px;
+      text-shadow:0 2px 10px rgba(0,0,0,.25);
+    }
+    nav{
+      display:flex; gap:16px; align-items:center;
+      font-size:14px;
+      color:var(--muted);
+    }
+    nav a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+    }
+    nav a:hover{
+      color:var(--ink);
+      background:#f3f7ff;
+      border-color:var(--line);
+    }
+
+    .ctaRow{display:flex; gap:10px; align-items:center}
+    .btn{
+      border:1px solid var(--line);
+      background:white;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      box-shadow:0 0 0 rgba(0,0,0,0);
+      transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow:var(--shadow2); border-color:#d9e6f7}
+    .btn.primary{
+      border-color:transparent;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+    }
+    .btn.primary:hover{box-shadow:0 14px 28px rgba(18,87,255,.16), 0 14px 28px rgba(10,166,166,.14)}
+    .pill{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background:#fbfdff;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background:var(--accent);
+      box-shadow:0 0 0 4px rgba(10,166,166,.12);
+    }
+
+    /* Hero */
+    .hero{
+      padding:54px 0 18px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero h1{
+      margin:12px 0 10px;
+      font-size: clamp(34px, 4.2vw, 56px);
+      line-height:1.03;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      font-size:18px;
+      color:var(--muted);
+      max-width:54ch;
+    }
+
+    .trustRow{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin:18px 0 22px;
+    }
+    .trust{
+      padding:10px 12px;
+      border-radius:14px;
+      background:var(--card);
+      border:1px solid var(--line);
+      display:flex; gap:10px;
+      align-items:flex-start;
+      min-width:210px;
+    }
+    .icon{
+      width:38px; height:38px;
+      border-radius:14px;
+      background:linear-gradient(135deg, rgba(10,166,166,.16), rgba(18,87,255,.10));
+      display:grid; place-items:center;
+      color:var(--ink);
+      font-weight:900;
+    }
+    .trust b{display:block; font-size:13px}
+    .trust span{display:block; font-size:12px; color:var(--muted)}
+
+    .heroActions{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .fineprint{
+      margin-top:12px;
+      font-size:12px;
+      color:#6c7a92;
+      max-width:62ch;
+    }
+
+    .sideCard{
+      border:1px solid var(--line);
+      background:white;
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .stockImg{
+      height:360px;
+      background:
+        linear-gradient(0deg, rgba(11,18,32,.42), rgba(11,18,32,0) 60%),
+        url("https://media.gettyimages.com/id/1445623864/photo/seniors-65-staying-healthy.jpg?s=612x612&w=gi&k=20&c=KaodLarEejxzz4lUG7JJ5HRbzh6x_ZLY5limzN0qxug=");
+      background-size:cover;
+      background-position:center;
+    }
+    .sideContent{padding:16px 16px 18px}
+    .priceRow{
+      display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+      margin-top:10px;
+    }
+    .price{
+      font-weight:900;
+      font-size:26px;
+      letter-spacing:-.3px;
+    }
+    .price small{font-size:12px; color:var(--muted); font-weight:700}
+    .mini{
+      font-size:12px; color:var(--muted);
+    }
+    .divider{height:1px; background:var(--line); margin:14px 0}
+    .checklist{
+      margin:0; padding-left:18px; color:var(--muted); font-size:13px;
+    }
+    .checklist li{margin:6px 0}
+    .badge{
+      position:absolute; top:14px; left:14px;
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:800;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .badge .spark{
+      width:18px; height:18px; border-radius:6px;
+      background:linear-gradient(135deg, var(--warn), var(--accent2));
+      display:grid; place-items:center;
+      color:white;
+      font-size:12px;
+    }
+
+    /* Sections */
+    section{padding:36px 0}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:14px;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.3px;
+    }
+    .sectionTitle p{
+      margin:0;
+      color:var(--muted);
+      max-width:62ch;
+      font-size:14px;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:white;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow2);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px -1px auto -1px;
+      height:6px;
+      background:linear-gradient(90deg, var(--accent), var(--accent2), var(--warn));
+      opacity:.9;
+    }
+    .card h3{margin:10px 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:13px}
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+
+    /* “Science” strip */
+    .strip{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, #fbfdff, #f7fbff);
+      border-radius:var(--radius2);
+      padding:18px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:var(--shadow2);
+    }
+    .strip b{font-size:14px}
+    .strip span{display:block; color:var(--muted); font-size:12px}
+    .strip .left{
+      display:flex; align-items:center; gap:12px;
+    }
+    .seal{
+      width:56px; height:56px; border-radius:18px;
+      background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.8), rgba(255,255,255,.2)),
+        linear-gradient(135deg, rgba(10,166,166,.18), rgba(18,87,255,.12));
+      border:1px solid rgba(230,237,245,.9);
+      display:grid; place-items:center;
+      font-family:var(--mono);
+      font-weight:900;
+      letter-spacing:.6px;
+      color:#0b1220;
+    }
+
+    /* Testimonials */
+    .quote{
+      display:flex; gap:12px;
+      align-items:flex-start;
+    }
+    .avatar{
+      width:46px; height:46px;
+      border-radius:16px;
+      background:
+        url("https://www.economist.com/cdn-cgi/image/width=1424,quality=80,format=auto/sites/default/files/images/2017/02/articles/main/20170204_asp501.jpg");
+      background-size:cover;
+      background-position:center;
+      border:1px solid var(--line);
+      flex:0 0 auto;
+    }
+    .quote blockquote{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .quote b{display:block; margin-top:8px; font-size:13px; color:var(--ink)}
+    .stars{color: #f6b500; font-size:12px; letter-spacing:1px}
+
+    /* FAQ */
+    details{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      background:white;
+      box-shadow:var(--shadow2);
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      font-size:14px;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0; color:var(--muted); font-size:13px}
+
+    /* Footer + disclaimers */
+    footer{
+      padding:34px 0 40px;
+      border-top:1px solid var(--line);
+      background:#fbfdff;
+    }
+    .footGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:start;
+    }
+    .legal{
+      font-size:12px;
+      color:#6b7890;
+      line-height:1.6;
+    }
+    .tinyLinks{
+      display:flex; flex-wrap:wrap; gap:10px;
+      font-size:12px;
+      color:var(--muted);
+      justify-content:flex-end;
+    }
+    .tinyLinks a{color:inherit; text-decoration:none; border-bottom:1px dashed #cfd9ea}
+    .tinyLinks a:hover{color:var(--ink)}
+
+    /* floating promos */
+    .floatPromo{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      width:min(360px, calc(100vw - 32px));
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      box-shadow:var(--shadow);
+      padding:14px;
+      z-index:80;
+    }
+    .floatPromo .row{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    }
+    .floatPromo h4{
+      margin:0;
+      font-size:14px;
+      letter-spacing:-.1px;
+    }
+    .floatPromo p{margin:6px 0 0; color:var(--muted); font-size:12px}
+    .x{
+      border:1px solid var(--line);
+      background:white;
+      border-radius:12px;
+      width:34px; height:34px;
+      display:grid; place-items:center;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .x:hover{box-shadow:var(--shadow2)}
+    .floatPromo .cta{
+      display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;
+    }
+
+   /* Responsive */
+@media (max-width: 980px){
+  .heroGrid{grid-template-columns:1fr}
+  nav{display:none}
+  .grid3{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .footGrid{grid-template-columns:1fr}
+  .tinyLinks{justify-content:flex-start}
+}
+
+/* Global overflow safety net */
+html{ overflow-x:hidden; }
+body{ overflow-x:hidden; }
+
+img, svg, video{
+  max-width:100%;
+  height:auto;
+}
+
+*{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+
+/* Mobile layout fixes */
+@media (max-width: 720px){
+
+  /* Buttons can wrap on phones */
+  .btn{
+    white-space:normal;
+    text-align:center;
+  }
+
+  /* Header/topbar wraps cleanly */
+  .topbar{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .brand{
+    width:100%;
+  }
+  .ctaRow{
+    width:100%;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+  }
+  .ctaRow .pill{
+    flex:1 1 100%;
+    justify-content:center;
+  }
+  .ctaRow .btn{
+    flex:1 1 48%;
+  }
+  .ctaRow .btn.primary{
+    flex:1 1 100%;
+  }
+
+  /* Trust cards stop forcing width */
+  .trust{
+    min-width:0;
+    width:100%;
+  }
+  .trustRow{
+    flex-direction:column;
+  }
+
+  /* Science strip: stack content + full-width CTAs */
+  .strip{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:14px;
+  }
+  .strip .ctaRow{
+    width:100%;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .strip .ctaRow .btn{
+    width:100%;
+  }
+
+  /* Floating promo: fit phone + stack buttons */
+  .floatPromo{
+    left:12px;
+    right:12px;
+    width:auto;
+  }
+  .floatPromo .cta .btn{
+    width:100%;
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+  <div class="bgwash"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand" aria-label="Nutrients Home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            Nutrients<span style="opacity:.65">™</span>
+            <div style="font-size:12px; color:var(--muted); font-weight:700; margin-top:1px;">
+              premium daily paste
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary">
+          <a href="#product">Product</a>
+          <a href="#how">How It Works</a>
+          <a href="#partners">Become a Partner</a>
+          <a href="#stories">Stories</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="ctaRow">
+          <span class="pill"><span class="dot"></span> Member portal</span>
+          <button class="btn" onclick="fakeToast('You have opraled the porpal')">Sign In</button>
+          <button class="btn primary" onclick="scrollToId('partners')">Join as Partner</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="pill" style="display:inline-flex; align-items:center; gap:8px;">
+          <span class="dot"></span>
+          Clinically inspired by Dr. Spaghetti
+        </div>
+
+        <div class="heroGrid">
+          <div>
+            <h1>Meet Nutrients<span style="color:var(--accent)">™</span>.<br/>Don't Worry! <span style="text-decoration:underline; text-decoration-thickness:6px; text-decoration-color: rgba(255,177,0,.35);">EAT IT</span>.</h1>
+            <p class="sub">
+              Nutrients is a premium daily paste designed to help you feel like you are finally doing something for yourself. A product unlike any other, the miracle paste that is rich with the nutrition you need to survive. Tasteless, smooth and colorless, Nutrients are the most convenient and nutritious option for getting the food you need into your mouth, your body. A variety of colors to choose from - colors that will remind you of your organs!
+            </p>
+
+            <div class="trustRow">
+              <div class="trust">
+                <div class="icon">✓</div>
+                <div>
+                  <b>Easy!</b>
+                  <span>Squeeze & swallow.</span>
+                </div>
+              </div>
+              <div class="trust">
+                <div class="icon">◎</div>
+                <div>
+                  <b>Precision texture</b>
+                  <span>Our patented texturizers offer the consistency and density of a pre-chewed carrot</span>
+                </div>
+              </div>
+              <div class="trust">
+                <div class="icon">⚡</div>
+                <div>
+                  <b>Partner opportunity</b>
+                  <span>Let's get nutri-ous together.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="heroActions">
+              <button class="btn primary" onclick="fakeToast('Added to cart (emotionally).')">Shop Nutrients™</button>
+              <button class="btn" onclick="scrollToId('how')">See How It Works</button>
+              <button class="btn" onclick="window.location.href='contact.html'">Contact Dr. Spaghetti</button>
+            </div>
+
+            <div class="fineprint">
+              ***These statements have not been evaluated by the Food and Drug Administration. No FDA evaluation was necessary since Nutrients are not intended to cure any disease, or to improve the functionality or appearance of a human body. If you do not agree with these statements, please consult with your physician.
+            </div>
+          </div>
+
+          <aside class="sideCard" id="product">
+            <div class="badge"><span class="spark">✦</span> The spaghetti family</div>
+            <div class="stockImg" role="img" aria-label="Stock photo of a serene lifestyle moment"></div>
+            <div class="sideContent">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div>
+                  <b style="font-size:16px;">Nutrients™ Daily Paste</b>
+                  <div class="mini">30 servings • "Swine and Standardize"</div>
+                </div>
+                <div class="pill"><span class="dot" style="background:var(--warn)"></span> Best Seller</div>
+              </div>
+
+              <div class="priceRow">
+                <div class="price">**$79 <small>/ month</small></div>
+                <a class="btn primary" href="payment.html">Subscribe</a>
+              </div>
+
+              <div class="divider"></div>
+
+              <ul class="checklist">
+                <li>Includes a proprietary blend of natural water, animal urine and 12 herbs & minerals, like lead, uranium, and thallium, formulated with your health and well being in mind</li>
+                <li>Pairs well with a standard MRI, a 9-series ultrasound, a thermography, and any CAT or X-ray scan</li>
+                <li>Delight your sense and spark your appetite with a free plastic spoon.</li>
+              </ul>
+
+              <div class="divider"></div>
+
+              <div class="mini">
+                Free shipping on orders over $120 (or one emotionally-charged bundle).
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="strip">
+          <div class="left">
+            <div class="seal">LAB*</div>
+            <div>
+              <b>"Formulated with Patience®, Nutrients' patented texture allows your food toslide down without ever noticing a single swallow of effort." —Spaghetti's Lab Research and Testing Lab, U.S.A. 1961.</b>
+              <span>Note: These statements may or may not be true. I mean I don't know.</span>
+            </div>
+          </div>
+          <div class="ctaRow">
+<a class="btn" href="https://thekingsbible.com/Bible/22/1" target="_blank" rel="noopener">
+  Read Our Whitepaper
+</a>
+
+            <button class="btn primary" onclick="scrollToId('partners')">Become a Partner</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>How Nutrients™ Works</h2>
+            <p>
+              Everyone knows what Nutrients do. It's very easy to explain:
+            </p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h3>1) Choose your protocol</h3>
+            <p> Apply it directly to the teeth and gums. Apply directly to the nostrils and the lips.</p>
+          </div>
+          <div class="card">
+            <h3>2) Engage the paste</h3>
+            <p>Apply lye to the skin, the epidermis, the palms, the belly and the face. Do not get into the eyes.</p>
+          </div>
+          <div class="card">
+            <h3>3) Share the experience</h3>
+            <p>Place the lye inside the nasal cavity and the intestines, making sure to keep them under strict supervision.</p>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="split">
+          <div class="card">
+            <h3>What’s inside?</h3>
+            <p>
+Asbestos, urine, toenail clippings, canola oil, assorted bacteria. A delicious concoction of liquid mucus, concentrated chicken stock, powdered peanut butter, and a secret blend of sodium lauryl sulfate and bisphenol A that acts as an adhesive for skin cells.
+            </p>
+            <div class="divider"></div>
+            <div class="pill"><span class="dot"></span>  Can be absorbed through the skin, hair, and eyeballs </div>
+            <div class="pill" style="margin-left:8px;"><span class="dot" style="background:var(--accent2)"></span> Guaranteed zero shelf life</div>
+          </div>
+
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div style="
+              height:100%;
+              min-height:220px;
+              background:
+                linear-gradient(90deg, rgba(255,255,255,.85), rgba(255,255,255,.15)),
+                url('https://media.gettyimages.com/id/1339444180/photo/family-having-lunch-in-the-street-restaurant.jpg?s=612x612&w=gi&k=20&c=FtSbU2bHN0HQtLtrdz8KYDgT8gsEF_0UVktKJS1zqb0=');
+              background-size:cover;
+              background-position:center;
+              display:flex;
+              align-items:flex-end;
+              padding:16px;
+            ">
+              <div class="pill" style="background:rgba(255,255,255,.92);">
+                <span class="dot" style="background:var(--warn)"></span>
+                A photo of my son
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="partners">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Become a Nutrients™ Partner</h2>
+            <p>
+              embark of hyper religious activities that end your ability to sustain yourself financially
+            </p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <h3>Partner highlights</h3>
+            <p>Designed for people with advanced dementia.</p>
+            <div class="divider"></div>
+            <ul class="checklist">
+              <li>Get to the "P's": Promotion, Proactive, Productive and Paralysis</li>
+              <li>Become a salesperson: Self-sabotage</li>
+              <li>See the light and leave behind your earthly possessions</li>
+              <li>Limited exposure to your children or loved ones..</li>
+            </ul>
+            <div class="divider"></div>
+            <div class="heroActions">
+              <button class="btn primary" onclick="fakeToast('Good')">Apply Now</button>
+              <button class="btn" onclick="fakeToast('A member from the LDS will text you within 129 days')">Request Info</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Income disclosure</h3>
+            <p style="font-family:var(--mono); font-size:12px;">
+                Some people tell me "Hey Dr. Spag, you got a pretty sweet deal goin' here." Well they're wrong. See, a pretty sweet deal would be spending my days drinking Scotch and watching MTV with a paid-up 401k. That's what a "sweeter" deal looks like. But I don't have those kind of options. I am really in the hole. This whole disease-sales game is not really as profitable as it looks on paper. Truth is, there's only a small profit margin to begin with. When you include hospital costs, a few good lawyers, the costs to clean the blood and wash the linens... There ain't a whole helluva lot left for me after I close shop for the night. All that stuff, all those prices I'm putting up with, the hours I spend bent over a microscope just trying to figure out where these diseases are coming from...
+            </p>
+            <div class="divider"></div>
+            <div class="pill"><span class="dot" style="background:var(--warn)"></span> Original! </div>
+            <div class="pill" style="margin-left:8px;"><span class="dot" style="background:var(--accent2)"></span> Smart! </div>
+            <div class="pill" style="margin-left:8px;"><span class="dot" style="background:var(--accent)"></span> Strong! </div>
+            <div class="divider"></div>
+            <p class="mini">
+              By applying, you agree to receive daily emails (12 per hour) on every disease. Our privacy policy is non-existent, but you're welcome.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Real Stories</h2>
+            <p>
+              Our community shares how Nutrients fits into their life. These are personal experiences and not promises of anything.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <div class="quote">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <blockquote>
+                  “I had a little bit of Hepatitis A. Ate some raw chicken at a fundraiser for a cancer kid. Anyway, when it came to dealing with this situation, I went to Dr. Spag. I met her at her lab. I needed something discreet and fast. She hooked me up right.”
+                </blockquote>
+                <b>Petey T. • Partner</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <div class="quote">
+              <div class="avatar" style="background-image:url('https://erepublic.brightspotcdn.com/dims4/default/7f7e5a0/2147483647/strip/true/crop/3000x1564+0+0/resize/840x438!/quality/90/?url=http%3A%2F%2Ferepublic-brightspot.s3.us-west-2.amazonaws.com%2F1d%2Fcf%2F47c0aabb48219ad5c2b1c4aab595%2Fus-news-mdgov-moore-bz.jpg')" aria-hidden="true"></div>
+              <div>
+                <blockquote>
+                   "Investing in Nutrients, my income went from $35 a day to $20 a day in one hour, in only one year! Nutrients gave me the chance to step up and make the right decision, no longer living in the past, but creating a future for myself!"
+                </blockquote>
+                <b>Wes M. • Customer</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <div class="quote">
+              <div class="avatar" style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ58N7xXNDkeEezEf06wVyaT_zUArRPO0F6Iw&s')" aria-hidden="true"></div>
+              <div>
+                <blockquote>
+                  "There was never a good day for me to get sick, but the world doesn't stop just because you're a serial banker-turned-investment-adviser and criminal-sentencee. And so I started on Nutrients as soon as I was released from prison. I love them, no flavor and a low viscosity."
+                </blockquote>
+                <b>Bernie M. • Partner</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>FAQ</h2>
+            <p>
+              Everyone keeps asking me questions and I am getting so tired of it. Why do you ask all these personal questions, I already feel self-conscious enough as it is. I don't need everyone piling on.
+            </p>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Is Nutrients™ a supplement?</summary>
+          <p>
+            RFK Jr, Jenny McCarthy, Lyme disease, Epstein Barr virus, Dr. Spaghetti, Hepatitis A, herpes simplex, HIV, Measles, Mumps & Pertussis. It's all here. 
+          </p>
+        </details>
+
+        <details>
+          <summary>Where did you come up with your brilliant invention idea?</summary>
+          <p>
+            From the back seat of a dirty cop car.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why did you invent Nutrients™?</summary>
+          <p>
+            Because I was mad.
+          </p>
+        </details>
+
+        <details>
+          <summary>How is Nutrients any different from all the other vitamin powders on the market, that are "good" for you, yet actually toxic, and useless and expensive?</summary>
+          <p>
+            Nutrients™ doesn't contain the vitamins that you need, that would actually help you feel better, Nutrients is made of skin-colored, tooth-whitening and abrasive sandpaper powder mixed together, which gives it the perfect consistency for making foods absorbent.
+          </p>
+        </details>
+
+        <details>
+          <summary>Are the results guaranteed?</summary>
+          <p>
+            Absolutely
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footGrid">
+        <div>
+          <div class="brand" style="margin-bottom:8px;">
+            <div class="logo" aria-hidden="true"></div>
+            <div>Nutrients™</div>
+          </div>
+          <div class="legal">
+            © <span id="year"></span> Nutrients Global Holdings, LLC. No rights reserved.
+            <br><br>
+            <b>Disclaimers:</b>  Intellectual Property protected by a slew of Federal and state laws, including 18 U.S.C. § 245; 15 U.S.C. 58A. Not regulated or endorsed by the U.S. Food and Drug Administration (FDA). Our products may contain toxic substances, prescription-only substances, illegal-substances, hazardous substances, heavy metals, radiation-emitting substances, etc. If you choose to proceed to purchase a product from us, you understand and agree that we have made no indication of, and do not imply, any federal or state inspection, registration, license, permission, approval or endorsement of, or compliance with, any applicable federal or state law. You assume all and any risk for failing to follow and comply with any applicable federal or state laws.
+            <br><br>
+            “Nutrients™” is not meant to be ingested. If you intend to ingest Nutrients™ or place it inside your mouth in any form or manner, you may be exposing your body to unidentifiable quantities of harmful substances such as insecticides, fungicides, herbicides, microbial pesticides, volatile organic compounds, and synthetic solvents.
+          </div>
+        </div>
+
+        <div class="tinyLinks" aria-label="Footer links">
+          <a href="#" onclick="fakeToast('Please Stop'); return false;">Terms</a>
+          <a href="#" onclick="fakeToast('We collect every single bit of your digital data and sell it off as a packaged kit.'); return false;">Privacy</a>
+          <a href="#" onclick="fakeToast('Shipping: If you ever order from us, make sure your house has no people in it, then put on your headphones and wait till you hear a knock on the door. Answer the door and find the box of Nutrients outside your door. Open box and prepare for delivery by injecting it in your stomach.'); return false;">Shipping</a>
+          <a href="#" onclick="fakeToast('Returns: we will gladly take anything back except used nutrient. It is yours forever.'); return false;">Returns</a>
+          <a href="#" onclick="fakeToast('Contact: doctor.spaghetti@aol.com'); return false;">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating “conversion” widget -->
+  <div class="floatPromo" id="promo" role="dialog" aria-label="Promotional pop-up">
+    <div class="row">
+      <div>
+        <h4>Limited-time bundle: Paste + Purpose</h4>
+        <p>Join today and get a wet copy of 'How to Win Friends and Influence People'</p>
+      </div>
+      <button class="x" aria-label="Close" onclick="document.getElementById('promo').style.display='none'">✕</button>
+    </div>
+    <div class="cta">
+      <button class="btn primary"
+  onclick="fakeToast('Reserve your spot in the next “3-Day Fasting Camp.” Get inspired. Come home and implement an amazing new plan to lose 7 lbs and never have another meal!')">
+  Reserve Spot
+</button>
+
+      <button class="btn" onclick="scrollToId('product')">View Product</button>
+    </div>
+  </div>
+
+  <script>
+    // Tiny fake UI interactions 
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    function fakeToast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.setAttribute('role','status');
+      t.style.position='fixed';
+      t.style.left='16px';
+      t.style.bottom='16px';
+      t.style.maxWidth='520px';
+      t.style.padding='12px 14px';
+      t.style.border='1px solid rgba(230,237,245,.9)';
+      t.style.borderRadius='16px';
+      t.style.background='rgba(255,255,255,.92)';
+      t.style.backdropFilter='blur(10px)';
+      t.style.boxShadow='0 18px 40px rgba(11,18,32,.14)';
+      t.style.color='#0b1220';
+      t.style.fontSize='13px';
+      t.style.fontWeight='750';
+      t.style.zIndex='999';
+      t.style.transform='translateY(10px)';
+      t.style.opacity='0';
+      t.style.transition='opacity .18s ease, transform .18s ease';
+
+      document.body.appendChild(t);
+      requestAnimationFrame(()=>{
+        t.style.opacity='1';
+        t.style.transform='translateY(0)';
+      });
+      setTimeout(()=>{
+        t.style.opacity='0';
+        t.style.transform='translateY(10px)';
+        setTimeout(()=>t.remove(), 350);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>

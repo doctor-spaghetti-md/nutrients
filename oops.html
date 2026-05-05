@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oops. Try Again.</title>
+
+  <style>
+    :root{
+      --bg:#0b0b10;
+      --red:#ff2b2b;
+      --red2:#ff4a4a;
+      --ink:#ffffff;
+      --muted: rgba(255,255,255,.75);
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 30px 80px rgba(0,0,0,.55);
+      --radius: 22px;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:
+        radial-gradient(900px 500px at 20% 10%, rgba(255,43,43,.18), transparent 55%),
+        radial-gradient(900px 500px at 80% 25%, rgba(255,74,74,.12), transparent 60%),
+        linear-gradient(180deg, #0b0b10, #06060a);
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin:0 auto;
+      padding: 28px 18px 44px;
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .card{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .top{
+      padding: 28px 18px 18px;
+      text-align:center;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: .92;
+      letter-spacing: -1px;
+      color: var(--red);
+      text-transform: uppercase;
+      text-shadow:
+        0 0 10px rgba(255,43,43,.45),
+        0 0 30px rgba(255,43,43,.28);
+    }
+
+    .img{
+      height: min(52vh, 420px);
+      background:
+        radial-gradient(900px 400px at 50% 0%, rgba(255,43,43,.18), transparent 55%),
+        linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,0) 60%),
+        url("https://media.gettyimages.com/id/522062690/photo/broken-plate-of-spaghetti-on-floor.jpg?s=612x612&w=gi&k=20&c=gkuorPoWc3MOGm7GjQmgpnh37JJDuxB70mOsqcMNv30=");
+      background-size: cover;
+      background-position: center;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+      padding: 18px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width: 180px;
+      transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+      user-select:none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+      background: rgba(255,255,255,.08);
+    }
+
+    .btn.danger{
+      border-color: rgba(255,43,43,.45);
+      background: rgba(255,43,43,.10);
+    }
+    .btn.danger:hover{
+      box-shadow:
+        0 0 0 6px rgba(255,43,43,.12),
+        0 14px 34px rgba(255,43,43,.18),
+        0 14px 34px rgba(0,0,0,.40);
+      border-color: rgba(255,43,43,.70);
+    }
+
+    /* Panic flash message */
+    .panic{
+      position: fixed;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%);
+      z-index: 50;
+
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,43,43,.55);
+      background: rgba(255,43,43,.10);
+      color: var(--ink);
+      font-weight: 950;
+      letter-spacing: .2px;
+      box-shadow:
+        0 0 0 0 rgba(255,43,43,0),
+        0 14px 30px rgba(0,0,0,.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .panic.show{
+      animation: panicFlash 1.15s ease-out forwards;
+    }
+
+    @keyframes panicFlash{
+      0%{
+        opacity: 0;
+        transform: translateX(-50%) translateY(-8px) scale(.98);
+        box-shadow: 0 0 0 0 rgba(255,43,43,0);
+      }
+      15%{
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+        box-shadow:
+          0 0 0 8px rgba(255,43,43,.12),
+          0 0 24px rgba(255,43,43,.35),
+          0 18px 40px rgba(0,0,0,.45);
+      }
+      65%{
+        opacity: 1;
+      }
+      100%{
+        opacity: 0;
+        transform: translateX(-50%) translateY(-6px) scale(.99);
+        box-shadow: 0 0 0 0 rgba(255,43,43,0);
+      }
+    }
+
+    @media (max-width: 520px){
+      .btn{ width:100%; min-width: unset; }
+      .img{ height: 44vh; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="panic" id="panic">:( Try Again.</div>
+
+  <main class="wrap">
+    <section class="card" role="region" aria-label="Oops">
+      <div class="top">
+        <h1>OOPS. TRY AGAIN.</h1>
+      </div>
+
+      <div class="img" aria-hidden="true"></div>
+
+      <div class="actions">
+        <button class="btn danger" id="tryAgainBtn" type="button">Try Again</button>
+        <a class="btn" href="index.html">Back to main</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById("tryAgainBtn");
+    const panic = document.getElementById("panic");
+
+    btn.addEventListener("click", () => {
+      // restart animation even if spam-clicked
+      panic.classList.remove("show");
+      void panic.offsetWidth;
+      panic.classList.add("show");
+    });
+  </script>
+</body>
+</html>
